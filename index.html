@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏乾龙 - 个人简历</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #8e44ad;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.2s ease;
+            --gradient: linear-gradient(135deg, var(--secondary) 0%, #6a11cb 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #ecf0f1;
+            --secondary: #9b59b6;
+            --accent: #e74c3c;
+            --light: #212529;
+            --dark: #f8f9fa;
+            --gray: #adb5bd;
+            --light-gray: #343a40;
+            --shadow: 0 4px 6px rgba(0,0,0,0.3);
+            --gradient: linear-gradient(135deg, var(--secondary) 0%, #4a0e8b 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            padding-top: 70px;
+            transition: var(--transition);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .navbar h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon:hover {
+            color: var(--secondary);
+            background-color: rgba(142, 68, 173, 0.1);
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--light-gray);
+            position: relative;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 4px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            padding-left: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text {
+            order: 1;
+        }
+
+        .hero-image {
+            order: 2;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            border: 2px dashed var(--secondary);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+
+        .hero h2 {
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--gray);
+            max-width: 80%;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        .skills-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background-color: var(--light-gray);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .badge:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .highlight-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 3px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        [data-theme="dark"] .highlight-card {
+            background-color: var(--light-gray);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .highlight-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .highlight-card p {
+            color: var(--gray);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab-container {
+            margin-top: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            overflow-x: auto;
+            scrollbar-width: thin;
+            position: relative;
+        }
+
+        .tabs::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 1px;
+            width: 100%;
+            background-color: var(--light-gray);
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray);
+            position: relative;
+            white-space: nowrap;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .tab.active {
+            color: var(--secondary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            padding: 30px 0;
+            display: none;
+            animation: fadeOut 0.2s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(10px); }
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--light-gray);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            transition: var(--transition);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .timeline-item:hover {
+            background-color: rgba(142, 68, 173, 0.05);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 25px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            border: 2px solid var(--light);
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .timeline-item:hover::before {
+            transform: scale(1.5);
+            box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.2);
+        }
+
+        [data-theme="dark"] .timeline-item::before {
+            border-color: var(--light);
+        }
+
+        .timeline-header {
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .timeline-company {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .timeline-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-left: 10px;
+            background-color: var(--light-gray);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .timeline-position {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .timeline-details {
+            list-style-type: none;
+        }
+
+        .timeline-details li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .timeline-details li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .timeline-details li:hover {
+            transform: translateX(5px);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        [data-theme="dark"] .project-card {
+            background-color: var(--light-gray);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-image {
+            height: 180px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-title {
+            color: var(--secondary);
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .project-card .btn {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        [data-theme="dark"] .skill-category {
+            background-color: var(--light-gray);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-category h3 svg {
+            color: var(--secondary);
+        }
+
+        .skill-bar {
+            margin-bottom: 15px;
+        }
+
+        .skill-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar-track {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+            width: 0;
+        }
+
+        .education, .certifications {
+            margin-bottom: 40px;
+        }
+
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .cert-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 3px solid var(--secondary);
+        }
+
+        .cert-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-left-color: var(--secondary);
+        }
+
+        [data-theme="dark"] .cert-item {
+            background-color: var(--light-gray);
+        }
+
+        .cert-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .cert-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 200px;
+            position: relative;
+        }
+
+        .cert-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .cert-image:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .cert-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .cert-image::after {
+            content: attr(data-caption);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .cert-image:hover::after {
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            background-color: var(--light-gray);
+            margin-top: 30px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            border: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                order: 1;
+            }
+
+            .hero-text {
+                order: 2;
+                text-align: center;
+            }
+
+            .hero p {
+                max-width: 100%;
+            }
+
+            .skills-badges {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .cert-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            header, .back-to-top, .btn {
+                display: none !important;
+            }
+
+            body {
+                padding-top: 0;
+                background-color: white;
+                color: black;
+                font-size: 12pt;
+            }
+
+            section {
+                padding: 20px 0;
+                border-bottom: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+
+            .highlight-card, .project-card, .cert-item, .skill-category {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            .skill-bar-fill {
+                background: #8e44ad !important;
+                width: var(--width, 0%) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar container">
+            <h1>夏乾龙</h1>
+            <nav class="nav-links">
+                <a href="#summary">摘要</a>
+                <a href="#highlights">亮点成果</a>
+                <a href="#experience">工作经历</a>
+                <a href="#projects">项目经历</a>
+                <a href="#skills">专业技能</a>
+                <a href="#education">教育背景</a>
+                <a href="#certifications">获奖证书</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="切换主题">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button id="print-btn" class="btn">打印简历</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="summary">
+            <h2>个人摘要</h2>
+            <div class="hero">
+                <div class="hero-text">
+                    <p>夏乾龙，太原理工大学纺织工程硕士研究生，中共党员。专注于传统文化与现代科技融合领域，在智能设计系统开发、创新创业管理方面拥有丰富经验。成功运营2家创业公司，主导8个跨领域项目，发表SCI/EI论文8篇，获多项国家级竞赛奖项。</p>
+                    <div>
+                        <button class="btn contact-btn" id="copy-phone">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            复制电话
+                        </button>
+                        <button class="btn contact-btn" id="copy-email">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                                <polyline points="3 8 12 13 21 8"></polyline>
+                            </svg>
+                            复制邮箱
+                        </button>
+                    </div>
+                    <div class="skills-badges">
+                        <span class="badge">纺织工程</span>
+                        <span class="badge">智能设计</span>
+                        <span class="badge">Python开发</span>
+                        <span class="badge">数据分析</span>
+                        <span class="badge">创业管理</span>
+                        <span class="badge">项目孵化</span>
+                        <span class="badge">机器学习</span>
+                        <span class="badge">YOLO算法</span>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="profile-photo">
+                        <!-- 大头照：photo4.jpg -->
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250' viewBox='0 0 24 24' fill='%238e44ad'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E" alt="夏乾龙" data-src="photo4.jpg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="highlights">
+            <h2>亮点成果</h2>
+            <div class="highlights">
+                <div class="highlight-card">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        学术成果
+                    </h3>
+                    <p>以一作/通讯作者身份发表SCI/EI论文8篇（含外审），参与省级科研课题2项，在传统文化与现代设计融合领域有深入研究。</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        创业成就
+                    </h3>
+                    <p>成功创办2家公司，注册资本合计150万元，实现年营收300万元，获湖北省大学生创业扶持资金5万元（监利市第1名）。</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                        竞赛获奖
+                    </h3>
+                    <p>带领团队获全国一等奖3项、金奖4项，包括中国国际大学生创新大赛山西赛区金奖、全国大学生电子商务竞赛全国一等奖等。</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                        </svg>
+                        专利软著
+                    </h3>
+                    <p>拥有发明专利2项（含公示）、实用新型专利4项、外观专利1项，软件著作权1项，在智能服装与设计系统领域有技术积累。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>工作经历</h2>
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab active" data-tab="work" aria-selected="true" role="tab">工作/实习</button>
+                    <button class="tab" data-tab="entrepreneur" aria-selected="false" role="tab">创业经历</button>
+                </div>
+                <div class="tab-content active" id="work-content" role="tabpanel">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <span class="timeline-company">山西转译文化科技有限公司</span>
+                                <span class="timeline-date">2025.01 - 至今</span>
+                            </div>
+                            <div class="timeline-position">联合创始人</div>
+                            <ul class="timeline-details">
+                                <li>主导组建20人本硕博核心团队，搭建项目孵化与科研咨询服务体系，服务政企客户12家，促成合作项目8项</li>
+                                <li>统筹公司运营管理，注册资本100万元，实现首年营收300万元，获中国日报等权威媒体专题报道</li>
+                                <li>联动高校、企业、政府资源，搭建产学研合作桥梁，推动3项科研成果转化落地，创造直接经济效益80万元</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <span class="timeline-company">Nexus-hub 青创联盟</span>
+                                <span class="timeline-date">2025.01 - 至今</span>
+                            </div>
+                            <div class="timeline-position">联合发起人</div>
+                            <ul class="timeline-details">
+                                <li>牵头整合高校、资本、行业资源，构建青年创新创业服务平台，吸引50家优质创业团队入驻</li>
+                                <li>策划组织创业交流、项目路演、技能培训活动20场，覆盖创业者800余人次，促成资源对接合作30余起</li>
+                                <li>推动联盟与地方政府、行业协会达成战略合作，争取创业扶持资金150万元，助力10个项目获批省级扶持</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="entrepreneur-content" role="tabpanel">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <span class="timeline-company">监利市文源制衣厂</span>
+                                <span class="timeline-date">2022.01 - 至今</span>
+                            </div>
+                            <div class="timeline-position">创始人</div>
+                            <ul class="timeline-details">
+                                <li>创办注册资本50万元的服装代加工厂，搭建50人生产运营团队，实现年产能10万件，服务本地及周边企业20家</li>
+                                <li>优化生产流程与质量管控体系，将产品合格率从85%提升至98%，交付效率提升30%，客户复购率达75%</li>
+                                <li>成功申报湖北省大学生创业扶持资金5万元（监利市第1名）及返乡创业一次性补贴5000元，项目获地方政府重点扶持</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <span class="timeline-company">跨领域创新创业项目</span>
+                                <span class="timeline-date">2022.09 - 2025.06</span>
+                            </div>
+                            <div class="timeline-position">负责人</div>
+                            <ul class="timeline-details">
+                                <li>牵头8个跨领域项目的选题规划、方案设计与落地执行，均完成市场调研、产品原型开发与初步验证</li>
+                                <li>整合技术、资金、渠道资源，推动3个项目实现商业化运营，累计创造营收450万元</li>
+                                <li>带领团队参与省级以上竞赛数十次，斩获全国一等奖3项、金奖4项，项目估值累计超1000万元</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>项目经历</h2>
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab active" data-tab="research" aria-selected="true" role="tab">科研项目</button>
+                    <button class="tab" data-tab="innovation" aria-selected="false" role="tab">创新项目</button>
+                </div>
+                <div class="tab-content active" id="research-content" role="tabpanel">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E" alt="山西省艺术基金项目" data-src="photo5.jpg">
+                            </div>
+                            <div class="project-content">
+                                <h3 class="project-title">山西省艺术基金项目</h3>
+                                <div class="project-meta">
+                                    <span class="badge">文化旅游</span>
+                                    <span class="badge">形象设计</span>
+                                    <span class="badge">2023.12-2025.12</span>
+                                </div>
+                                <p class="project-description">文化旅游景区形象设计的调查研究——以洪洞大槐树景区为例，核心参与人。主导景区文化元素调研，设计3套完整景区形象方案，其中1套被景区采纳落地应用。</p>
+                                <button class="btn">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E" alt="山西省哲学社会科学课题" data-src="photo5.jpg">
+                            </div>
+                            <div class="project-content">
+                                <h3 class="project-title">山西省哲学社会科学课题</h3>
+                                <div class="project-meta">
+                                    <span class="badge">云冈石窟</span>
+                                    <span class="badge">文化研究</span>
+                                    <span class="badge">2020.12-2024.12</span>
+                                </div>
+                                <p class="project-description">云冈石窟内涵研究，核心参与人。参与石窟色彩、纹样等文化元素系统性研究，提取有效视觉素材500余组，建立专项数据库，支撑2篇SCI论文发表。</p>
+                                <button class="btn">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E" alt="省级大学生创新创业训练计划项目" data-src="photo5.jpg">
+                            </div>
+                            <div class="project-content">
+                                <h3 class="project-title">省级大学生创新创业训练计划项目</h3>
+                                <div class="project-meta">
+                                    <span class="badge">纹样设计</span>
+                                    <span class="badge">系统开发</span>
+                                    <span class="badge">2025.01-2025.12</span>
+                                </div>
+                                <p class="project-description">遗产纹样色彩的快速再设计系统研究及服饰图案创新设计，核心参与人。参与开发再设计系统，设计创新服饰图案30套，提升纹样生成效率40%。</p>
+                                <button class="btn">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="innovation-content" role="tabpanel">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1' ry='1'/%3E%3C/svg%3E" alt="色彩商用软件开发" data-src="photo5.jpg">
+                            </div>
+                            <div class="project-content">
+                                <h3 class="project-title">色彩商用软件开发</h3>
+                                <div class="project-meta">
+                                    <span class="badge">Python</span>
+                                    <span class="badge">色彩分析</span>
+                                    <span class="badge">商用软件</span>
+                                </div>
+                                <p class="project-description">独立开发1项色彩商用软件，实现传统色彩的提取、分析与应用功能，已投入实际商业使用，为企业提供色彩解决方案，创造经济效益。</p>
+                                <button class="btn">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1' ry='1'/%3E%3C/svg%3E" alt="织物疵点检测算法研发" data-src="photo5.jpg">
+                            </div>
+                            <div class="project-content">
+                                <h3 class="project-title">织物疵点检测算法研发</h3>
+                                <div class="project-meta">
+                                    <span class="badge">机器学习</span>
+                                    <span class="badge">YOLO算法</span>
+                                    <span class="badge">图像处理</span>
+                                </div>
+                                <p class="project-description">参与织物疵点检测算法研发，基于YOLOv5/v8/v11系列算法进行优化，提升检测准确率与效率，相关技术已申请发明专利。</p>
+                                <button class="btn">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image">
+                                <!-- 软著照片：photo3.jpg -->
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1' ry='1'/%3E%3C/svg%3E" alt="服装大数据采集管理平台" data-src="photo3.jpg">
+                            </div>
+                            <div class="project-content">
+                                <h3 class="project-title">服装大数据采集管理平台</h3>
+                                <div class="project-meta">
+                                    <span class="badge">大数据</span>
+                                    <span class="badge">管理系统</span>
+                                    <span class="badge">软件著作权</span>
+                                </div>
+                                <p class="project-description">开发服装大数据采集管理平台，实现服装生产、销售等数据的采集、分析与管理，获软件著作权，已在多家服装企业应用。</p>
+                                <button class="btn">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>专业技能</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        办公软件
+                    </h3>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>PPT制作</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>报告撰写</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>Office全套</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        数据分析
+                    </h3>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>SPSS</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>MATLAB</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>机器学习算法</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        编程技术
+                    </h3>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>Python开发</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>Git</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>软件设计</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+                        </svg>
+                        专业领域
+                    </h3>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>服饰设计</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>智能设计系统</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>YOLO算法</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+                            <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+                            <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+                            <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+                            <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+                            <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+                        </svg>
+                        创业管理
+                    </h3>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>团队搭建</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>项目孵化</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-label">
+                            <span>资源整合</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>教育背景</h2>
+            <div class="education">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-company">太原理工大学（211院校）</span>
+                            <span class="timeline-date">2022.09 - 2025.06</span>
+                        </div>
+                        <div class="timeline-position">纺织工程 硕士研究生</div>
+                        <ul class="timeline-details">
+                            <li>研究领域：传统文化、计算机辅助设计系统、色彩、纹样、大模型</li>
+                            <li>核心成果：以一作/通讯作者身份发表SCI/EI论文8篇（含外审），参与省级科研课题2项</li>
+                            <li>主导多项创新创业项目获全国级奖项，获校级奖学金多次</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-company">武汉纺织大学（国内一流学科）</span>
+                            <span class="timeline-date">2018.09 - 2022.06</span>
+                        </div>
+                        <div class="timeline-position">服装工程 学士学位</div>
+                        <ul class="timeline-details">
+                            <li>专业基础：系统掌握服装结构设计、服饰纹样设计、色彩搭配等核心知识</li>
+                            <li>实践成果：创办服装代加工厂，获批省级创业扶持资金</li>
+                            <li>获全国大学生数学建模竞赛二等奖，多次获得校级奖学金</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>获奖与证书</h2>
+            
+            <!-- 证书图片展示区 -->
+            <div class="cert-gallery">
+                <!-- 大头照已在摘要区使用：photo4.jpg -->
+                
+                <!-- 获奖证书合集：photo2.jpg -->
+                <div class="cert-image" data-caption="获奖证书合集">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='200' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1' ry='1'/%3E%3C/svg%3E" alt="获奖证书合集" data-src="photo2.jpg">
+                </div>
+                
+                <!-- 软著照片已在项目区使用：photo3.jpg -->
+                
+                <!-- 其他图片：photo5.jpg -->
+                <div class="cert-image" data-caption="项目成果展示">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='200' viewBox='0 0 24 24' fill='%236c757d'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E" alt="项目成果展示" data-src="photo5.jpg">
+                </div>
+            </div>
+            
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab active" data-tab="awards" aria-selected="true" role="tab">竞赛获奖</button>
+                    <button class="tab" data-tab="patents" aria-selected="false" role="tab">专利软著</button>
+                    <button class="tab" data-tab="other" aria-selected="false" role="tab">其他证书</button>
+                </div>
+                <div class="tab-content active" id="awards-content" role="tabpanel">
+                    <div class="cert-list">
+                        <div class="cert-item">2025年 中国创新创业大赛 全国总决赛入围（负责人）</div>
+                        <div class="cert-item">2025年 第十一届中国国际大学生创新大赛 山西赛区产业赛道金奖、红旅赛道金奖，全国总决赛铜奖（负责人）</div>
+                        <div class="cert-item">2025年 第九届“米兰设计周-中国高校设计学科师生优秀作品展” 全国三等奖</div>
+                        <div class="cert-item">2025年 第十五届全国大学生电子商务“创新、创意及创业”挑战赛 山西赛区特等奖、全国一等奖（负责人）</div>
+                        <div class="cert-item">2024年 第八届中国纺织类高校大学生创意创新创业大赛 全国三等奖（负责人）</div>
+                        <div class="cert-item">2024年 第三届“创青春”中国青年碳中和创新大赛 华北赛区铜奖</div>
+                        <div class="cert-item">2024年 第十届中国国际大学生创新大赛 山西赛区银奖（负责人）</div>
+                        <div class="cert-item">2021年 汇川杯全国大学生智能设计大奖赛 全国三等奖</div>
+                        <div class="cert-item">2020年 中青杯全国大学生数学建模竞赛 全国二等奖</div>
+                    </div>
+                </div>
+                <div class="tab-content" id="patents-content" role="tabpanel">
+                    <div class="cert-list">
+                        <div class="cert-item">发明专利：《一种多功能服装》（公示，一作）</div>
+                        <div class="cert-item">发明专利：《一种基于ASE-YOLOv11的织物疵点检测方法、装置、设备及介质》（受理，五作）</div>
+                        <div class="cert-item">实用新型专利：《一种衣包两用的功能服装》（授权，一作）</div>
+                        <div class="cert-item">实用新型专利：《一种服装设计用划线装置》（授权，一作）</div>
+                        <div class="cert-item">实用新型专利：《一种防尾随智能服装》（授权，二作）</div>
+                        <div class="cert-item">外观专利：《胸针》（授权，二作）</div>
+                        <div class="cert-item">软件著作权：《服装大数据采集管理平台V1.0》（授权）</div>
+                    </div>
+                </div>
+                <div class="tab-content" id="other-content" role="tabpanel">
+                    <div class="cert-list">
+                        <div class="cert-item">英语CET-6证书</div>
+                        <div class="cert-item">中共党员证明</div>
+                        <div class="cert-item">湖北省大学生创业训练营结业证书（第一期，省内前20）</div>
+                        <div class="cert-item">出生年月：2000.3</div>
+                        <div class="cert-item">籍贯：湖北荆州</div>
+                        <div class="cert-item">政治面貌：中共党员</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 夏乾龙 - 个人简历 | 最后更新：2025年11月</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="返回顶部">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        // 简历数据
+        const resume = {
+            name: "夏乾龙",
+            phone: "15926225098",
+            email: "xiaqianlong" + "@" + "example.com", // 防爬虫拼接
+            english: "CET-6",
+            politicalStatus: "中共党员",
+            birthDate: "2000.3",
+            nativePlace: "湖北荆州",
+            education: "硕士研究生",
+            linkedin: "[待补]",
+            github: "[待补]",
+            educationBackground: [
+                {
+                    school: "太原理工大学",
+                    major: "纺织工程",
+                    degree: "硕士研究生",
+                    period: "2022.09-2025.06",
+                    description: "211院校",
+                    researchArea: "传统文化、计算机辅助设计系统、色彩、纹样、大模型",
+                    achievements: "以一作/通讯作者身份发表SCI/EI论文8篇（含外审），参与省级科研课题2项，主导多项创新创业项目获全国级奖项"
+                },
+                {
+                    school: "武汉纺织大学",
+                    major: "服装工程",
+                    degree: "学士学位",
+                    period: "2018.09-2022.06",
+                    description: "国内一流学科",
+                    researchArea: "",
+                    achievements: "系统掌握服装结构设计、服饰纹样设计、色彩搭配等核心知识，创办服装代加工厂，获批省级创业扶持资金，获全国大学生数学建模竞赛二等奖"
+                }
+            ]
+        };
+
+        // DOM元素
+        const themeToggle = document.getElementById('theme-toggle');
+        const printBtn = document.getElementById('print-btn');
+        const backToTop = document.getElementById('back-to-top');
+        const copyPhoneBtn = document.getElementById('copy-phone');
+        const copyEmailBtn = document.getElementById('copy-email');
+        const tabs = document.querySelectorAll('.tab');
+        const skillBars = document.querySelectorAll('.skill-bar-fill');
+        const images = document.querySelectorAll('img[data-src]');
+
+        // 初始化主题
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+
+        // 切换主题
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // 打印功能
+        printBtn.addEventListener('click', () => {
+            // 为打印设置技能条宽度
+            skillBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                bar.style.setProperty('--width', width);
+                bar.style.width = width;
+            });
+            window.print();
+        });
+
+        // 返回顶部按钮
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+            
+            // 滚动时加载技能条动画
+            skillBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom >= 0) {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                }
+            });
+            
+            // 图片懒加载
+            images.forEach(img => {
+                const rect = img.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom >= 0 && img.getAttribute('src') !== img.getAttribute('data-src')) {
+                    img.setAttribute('src', img.getAttribute('data-src'));
+                    img.onload = () => {
+                        img.style.opacity = '1';
+                    };
+                }
+            });
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 复制电话
+        copyPhoneBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(resume.phone).then(() => {
+                const originalText = copyPhoneBtn.innerHTML;
+                copyPhoneBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> 已复制';
+                setTimeout(() => {
+                    copyPhoneBtn.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+
+        // 复制邮箱
+        copyEmailBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(resume.email).then(() => {
+                const originalText = copyEmailBtn.innerHTML;
+                copyEmailBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> 已复制';
+                setTimeout(() => {
+                    copyEmailBtn.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+
+        // 标签页切换
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabContainer = tab.parentElement;
+                const tabs = tabContainer.querySelectorAll('.tab');
+                const tabId = tab.getAttribute('data-tab');
+                const contentId = tabId + '-content';
+                
+                // 更新ARIA属性
+                tabs.forEach(t => {
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.setAttribute('aria-selected', 'true');
+                
+                // 移除所有active类
+                tabs.forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // 添加active类到当前标签和内容
+                tab.classList.add('active');
+                document.getElementById(contentId).classList.add('active');
+            });
+        });
+
+        // 支持键盘左右键切换标签
+        document.addEventListener('keydown', (e) => {
+            const activeTab = document.querySelector('.tab.active');
+            if (!activeTab) return;
+            
+            const tabs = Array.from(activeTab.parentElement.querySelectorAll('.tab'));
+            const currentIndex = tabs.indexOf(activeTab);
+            
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                const nextIndex = (currentIndex + 1) % tabs.length;
+                tabs[nextIndex].click();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prevIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                tabs[prevIndex].click();
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', () => {
+            // 触发一次滚动事件以初始化可见元素的动画
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
